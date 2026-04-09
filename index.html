@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adevus - Founders Day</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #4a4a4a;
+  --color-text-tertiary: #888888;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f5f5f4;
+  --color-border-primary: #d4d4d4;
+  --color-border-tertiary: #e5e5e4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.adv-wrap {
+  font-family: 'DM Sans', sans-serif;
+  padding: 1.2rem 1rem 1.4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.adv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 2px solid var(--color-border-primary);
+}
+
+.adv-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.8rem;
+  letter-spacing: -0.04em;
+  color: var(--color-text-primary);
+  line-height: 1;
+}
+.adv-logo span { color: #0F6E56; }
+
+.adv-header-right { display: flex; align-items: center; gap: 16px; }
+.adv-founders { display: flex; gap: 6px; align-items: center; }
+.adv-founder-pill {
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #E1F5EE;
+  color: #085041;
+  border: 0.5px solid #1D9E75;
+}
+.adv-founder-label { font-size: 0.7rem; color: var(--color-text-tertiary); }
+.adv-meta-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.adv-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.adv-card {
+  border-radius: 10px;
+  padding: 12px 14px 14px;
+  border: 0.5px solid transparent;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.adv-time {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.adv-session-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+  opacity: 0.75;
+}
+
+.adv-session-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  margin-bottom: 8px;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+
+.adv-divider {
+  height: 1px;
+  background: currentColor;
+  opacity: 0.15;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.adv-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.adv-items li {
+  font-size: 0.72rem;
+  padding-left: 11px;
+  position: relative;
+  line-height: 1.35;
+}
+
+.adv-items li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+}
+
+.blk-foundation .adv-card { background: #EEEDFE; border-color: #AFA9EC; }
+.blk-foundation .adv-time { color: #534AB7; }
+.blk-foundation .adv-session-label { color: #3C3489; }
+.blk-foundation .adv-session-title { color: #26215C; }
+.blk-foundation .adv-items li { color: #3C3489; }
+.blk-foundation .adv-items li::before { background: #534AB7; }
+
+.blk-product .adv-card { background: #E1F5EE; border-color: #5DCAA5; }
+.blk-product .adv-time { color: #0F6E56; }
+.blk-product .adv-session-label { color: #085041; }
+.blk-product .adv-session-title { color: #04342C; }
+.blk-product .adv-items li { color: #085041; }
+.blk-product .adv-items li::before { background: #0F6E56; }
+
+.blk-lunch .adv-card { background: var(--color-background-secondary); border-color: var(--color-border-tertiary); }
+.blk-lunch .adv-time { color: var(--color-text-tertiary); }
+.blk-lunch .adv-session-label { color: var(--color-text-tertiary); }
+.blk-lunch .adv-session-title { color: var(--color-text-primary); }
+.blk-lunch .adv-items li { color: var(--color-text-secondary); }
+.blk-lunch .adv-items li::before { background: var(--color-text-tertiary); }
+
+.blk-commercial .adv-card { background: #FAEEDA; border-color: #EF9F27; }
+.blk-commercial .adv-time { color: #854F0B; }
+.blk-commercial .adv-session-label { color: #633806; }
+.blk-commercial .adv-session-title { color: #412402; }
+.blk-commercial .adv-items li { color: #633806; }
+.blk-commercial .adv-items li::before { background: #854F0B; }
+
+.blk-ops .adv-card { background: #E6F1FB; border-color: #85B7EB; }
+.blk-ops .adv-time { color: #185FA5; }
+.blk-ops .adv-session-label { color: #0C447C; }
+.blk-ops .adv-session-title { color: #042C53; }
+.blk-ops .adv-items li { color: #0C447C; }
+.blk-ops .adv-items li::before { background: #185FA5; }
+
+.blk-close .adv-card { background: #EAF3DE; border-color: #97C459; }
+.blk-close .adv-time { color: #3B6D11; }
+.blk-close .adv-session-label { color: #27500A; }
+.blk-close .adv-session-title { color: #173404; }
+.blk-close .adv-items li { color: #27500A; }
+.blk-close .adv-items li::before { background: #3B6D11; }
+
+/* 30 day section */
+.adv-thirty {
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 0.5px solid var(--color-border-tertiary);
+  overflow: hidden;
+}
+
+.adv-thirty-header {
+  display: grid;
+  grid-template-columns: 140px 1fr 1fr 1fr;
+  background: #2C2C2A;
+}
+
+.adv-thirty-header-label {
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+}
+
+.adv-thirty-header-label span {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  color: #D3D1C7;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.adv-thirty-col-head {
+  padding: 8px 14px;
+  border-left: 0.5px solid #444441;
+}
+
+.adv-thirty-col-head-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1px;
+}
+
+.adv-thirty-col-head-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.col-paul .adv-thirty-col-head-label { color: #AFA9EC; }
+.col-paul .adv-thirty-col-head-name { color: #EEEDFE; }
+.col-matt .adv-thirty-col-head-label { color: #5DCAA5; }
+.col-matt .adv-thirty-col-head-name { color: #E1F5EE; }
+.col-together .adv-thirty-col-head-label { color: #FAC775; }
+.col-together .adv-thirty-col-head-name { color: #FAEEDA; }
+
+.adv-thirty-body {
+  display: grid;
+  grid-template-columns: 140px 1fr 1fr 1fr;
+  background: var(--color-background-primary);
+}
+
+.adv-thirty-week-col {
+  padding: 10px 14px;
+  border-top: 0.5px solid var(--color-border-tertiary);
+  border-right: 0.5px solid var(--color-border-tertiary);
+}
+
+.adv-thirty-week-label {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  margin-bottom: 2px;
+}
+
+.adv-thirty-week-title {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  line-height: 1.3;
+}
+
+.adv-thirty-cell {
+  padding: 10px 14px;
+  border-top: 0.5px solid var(--color-border-tertiary);
+  border-left: 0.5px solid var(--color-border-tertiary);
+}
+
+.adv-thirty-cell ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.adv-thirty-cell ul li {
+  font-size: 0.7rem;
+  line-height: 1.35;
+  padding-left: 10px;
+  position: relative;
+}
+
+.adv-thirty-cell ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+}
+
+.col-paul .adv-thirty-cell ul li { color: #3C3489; }
+.col-paul .adv-thirty-cell ul li::before { background: #7F77DD; }
+.col-matt .adv-thirty-cell ul li { color: #085041; }
+.col-matt .adv-thirty-cell ul li::before { background: #1D9E75; }
+.col-together .adv-thirty-cell ul li { color: #633806; }
+.col-together .adv-thirty-cell ul li::before { background: #BA7517; }
+
+.adv-footer {
+  margin-top: 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 0.5px solid var(--color-border-tertiary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.adv-footer-tag { font-size: 0.65rem; color: var(--color-text-tertiary); }
+.adv-footer-mantra { font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 700; color: #0F6E56; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+<div class="adv-wrap">
+  <div class="adv-header">
+    <div class="adv-logo">adev<span>us</span></div>
+    <div class="adv-header-right">
+      <div class="adv-founders">
+        <span class="adv-founder-label">Founders &mdash;</span>
+        <span class="adv-founder-pill">Paul White</span>
+        <span class="adv-founder-pill">Matthew Cosgrove</span>
+      </div>
+      <div class="adv-meta-title">Founders Day &mdash; Port Macquarie</div>
+    </div>
+  </div>
+
+  <div class="adv-grid">
+    <div class="blk-foundation">
+      <div class="adv-card">
+        <div class="adv-time">9:00 AM</div>
+        <div class="adv-session-label">Session 1 &mdash; Foundation</div>
+        <div class="adv-session-title">Vision, Roles &amp; The Business Plan</div>
+        <div class="adv-divider"></div>
+        <ul class="adv-items">
+          <li>One sentence vision you both own</li>
+          <li>Roles across product, sales, finance and ops</li>
+          <li>Walk the business plan, surface what is still fuzzy</li>
+          <li>Set the 12-month goal and define success</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="blk-product">
+      <div class="adv-card">
+        <div class="adv-time">10:30 AM</div>
+        <div class="adv-session-label">Session 2 &mdash; Product</div>
+        <div class="adv-session-title">The Suite, Sequencing &amp; Reference Site</div>
+        <div class="adv-divider"></div>
+        <ul class="adv-items">
+          <li>Walk the full suite: Rally, Beacon, Gate, FleetBase, Vox, Helm, Gumleaf Kids</li>
+          <li>Agree release sequence and MVP scope</li>
+          <li>What is closest to market-ready</li>
+          <li>Formalise PMHC as the reference site</li>
+          <li>Walk the Supabase control plane end to end</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="blk-lunch">
+      <div class="adv-card">
+        <div class="adv-time">12:30 PM</div>
+        <div class="adv-session-label">Break</div>
+        <div class="adv-session-title">Lunch</div>
+        <div class="adv-divider"></div>
+        <ul class="adv-items">
+          <li>Step away from the work</li>
+          <li>Talk about anything else</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="blk-commercial">
+      <div class="adv-card">
+        <div class="adv-time">1:30 PM</div>
+        <div class="adv-session-label">Session 3 &mdash; Commercial</div>
+        <div class="adv-session-title">Pricing, Go-to-Market &amp; First Customers</div>
+        <div class="adv-divider"></div>
+        <ul class="adv-items">
+          <li>Confirm rateable properties pricing model</li>
+          <li>Go-to-market split: LG vs NFP vs mid-market</li>
+          <li>First three target accounts, assign ownership</li>
+          <li>Handle the PMHC conflict-of-interest question</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="blk-ops">
+      <div class="adv-card">
+        <div class="adv-time">3:00 PM</div>
+        <div class="adv-session-label">Session 4 &mdash; Operations</div>
+        <div class="adv-session-title">How We Work</div>
+        <div class="adv-divider"></div>
+        <ul class="adv-items">
+          <li>Cadence, decision-making and how you handle disagreements</li>
+          <li>Lock in tooling for project management and comms</li>
+          <li>Shareholding, banking, IP assignment</li>
+          <li>First three actions each founder takes after today</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="blk-close">
+      <div class="adv-card">
+        <div class="adv-time">4:00 PM</div>
+        <div class="adv-session-label">Close &mdash; Commitment</div>
+        <div class="adv-session-title">Founding Principles &amp; Next Milestone</div>
+        <div class="adv-divider"></div>
+        <ul class="adv-items">
+          <li>Write your founding principles</li>
+          <li>Set the next milestone with a hard date</li>
+          <li>Acknowledge what you are building and why</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- First 30 Days -->
+  <div class="adv-thirty">
+    <div class="adv-thirty-header">
+      <div class="adv-thirty-header-label"><span>First 30 Days</span></div>
+      <div class="adv-thirty-col-head col-paul">
+        <div class="adv-thirty-col-head-label">Paul owns</div>
+        <div class="adv-thirty-col-head-name">Product &amp; Technology</div>
+      </div>
+      <div class="adv-thirty-col-head col-matt">
+        <div class="adv-thirty-col-head-label">Matthew owns</div>
+        <div class="adv-thirty-col-head-name">Commercial &amp; Customer</div>
+      </div>
+      <div class="adv-thirty-col-head col-together">
+        <div class="adv-thirty-col-head-label">Together</div>
+        <div class="adv-thirty-col-head-name">Shared Priorities</div>
+      </div>
+    </div>
+    <div class="adv-thirty-body">
+      <div class="adv-thirty-week-col">
+        <div class="adv-thirty-week-label">Week 1&ndash;2</div>
+        <div class="adv-thirty-week-title">Foundation &amp; Setup</div>
+      </div>
+      <div class="adv-thirty-cell col-paul">
+        <ul>
+          <li>Finalise MVP scope for first release module</li>
+          <li>Confirm Supabase control plane is production-ready</li>
+          <li>Document the provisioning workflow</li>
+        </ul>
+      </div>
+      <div class="adv-thirty-cell col-matt">
+        <ul>
+          <li>Draft outreach to first three target accounts</li>
+          <li>Build the customer discovery question set</li>
+          <li>Map key contacts at each target organisation</li>
+        </ul>
+      </div>
+      <div class="adv-thirty-cell col-together">
+        <ul>
+          <li>Register company, open bank account, assign shares</li>
+          <li>Agree founding principles in writing</li>
+          <li>Set up shared project management and comms tooling</li>
+        </ul>
+      </div>
+
+      <div class="adv-thirty-week-col">
+        <div class="adv-thirty-week-label">Week 3&ndash;4</div>
+        <div class="adv-thirty-week-title">Build &amp; Validate</div>
+      </div>
+      <div class="adv-thirty-cell col-paul">
+        <ul>
+          <li>First working demo of lead module ready</li>
+          <li>PMHC reference site formally documented</li>
+          <li>Pricing tiers confirmed in the platform config</li>
+        </ul>
+      </div>
+      <div class="adv-thirty-cell col-matt">
+        <ul>
+          <li>First discovery calls completed with target accounts</li>
+          <li>Capture objections, needs and willingness to pay</li>
+          <li>Draft the first sales deck</li>
+        </ul>
+      </div>
+      <div class="adv-thirty-cell col-together">
+        <ul>
+          <li>Review discovery findings and adjust product priority</li>
+          <li>Set milestone for first paid pilot or LOI</li>
+          <li>30-day retro: what do we change going into month two</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="adv-footer">
+    <span class="adv-footer-tag">Confidential &mdash; Adevus Pty Ltd</span>
+    <span class="adv-footer-mantra">Build things that matter.</span>
+  </div>
+</div>
+</body>
+</html>
